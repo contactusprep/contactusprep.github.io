@@ -15,7 +15,7 @@
   <nav class="crumbs"><a href="index.html">Legal</a> / Privacy Policy</nav>
 
   <h1>Privacy Policy</h1>
-  <p class="updated">Last updated: September 27, 2026</p>
+  <p class="updated">Last updated: October 17, 2026</p>
 
   <p>This Privacy Policy explains how Prepped ("Prepped," "we," "us," or "our") collects, uses, discloses, and protects information when you use the Prepped mobile application and any related services (together, the "App"). This Policy is written to meet the Canadian <em>Personal Information Protection and Electronic Documents Act</em> (PIPEDA), applicable U.S. state privacy laws (including the California Consumer Privacy Act, as amended by the CPRA), and — for users in the United Kingdom and European Economic Area — the UK and EU General Data Protection Regulation.</p>
   <p>By using the App, you agree to the collection and use of information as described here. If you do not agree, please do not use the App.</p>
@@ -32,13 +32,22 @@
 
   <h3>1.2 Information collected automatically</h3>
   <ul>
-    <li><strong>Diagnostics and crash data</strong> — technical information about app crashes, errors and performance (for example, which screen was open when something went wrong), collected via Sentry to help us fix bugs. Sentry labels reports with a random identifier it creates for this installation, so we can tell how many devices a problem affects; it is not linked to your name, your subscription or anything else in the App. Your device's IP address reaches Sentry as part of sending a report. You can turn crash reports off at any time in <strong>Settings → Send crash reports</strong>.</li>
+    <li><strong>Diagnostics and crash data</strong> — technical information about app crashes, errors and performance (for example, which screen was open when something went wrong, and the last few things done in the App just before, such as rebuilding the week, changing supermarket or starting a purchase), collected via Sentry to help us fix bugs. So that we can reproduce a problem, each report also carries three of your settings: your region, your chosen supermarket and your household size. Crash reports never include your name, your diet or your allergies. Sentry labels reports with a random identifier it creates for this installation, so we can tell how many devices a problem affects; it is not linked to your name, your subscription or anything else in the App. Your device's IP address reaches Sentry as part of sending a report. You can turn crash reports off at any time in <strong>Settings → Send crash reports</strong>.</li>
     <li><strong>Device and app information</strong> — such as device type, operating system, and app version, sent with crash reports.</li>
+    <li><strong>Anonymous usage counts</strong> — so we can see, in total, how many people finish setting up the App, subscribe and come back, the App sends our own server a short count each time one of these happens for the first time: the App is opened for the first time, an onboarding step is reached, a subscription screen is reached, a subscription is bought (and whether monthly or annual), and the App is opened 1, 7 or 30 days after it was installed. Each count carries only the week the App was installed, the app version, whether a subscription was active at the time, and your answer to "How did you find me?". It carries no identifier and nothing else you entered — never your name, your diet or your allergies. Our server, run on Cloudflare, adds each count to a running total and keeps nothing else, so a count cannot be traced back to you or your device, and neither can we. Your device's IP address reaches Cloudflare as part of sending a count, and is not stored with it. You can turn usage counts off at any time in <strong>Settings → Share anonymous usage counts</strong>.</li>
   </ul>
-  <p>We do not use product analytics, advertising identifiers (such as IDFA) or third-party advertising in the App.</p>
+  <p>We do not use third-party analytics services, advertising identifiers (such as IDFA) or third-party advertising in the App.</p>
+  <p><strong>Links we share.</strong> Links such as the one in "Share Prepped" and the address on a saved recipe card go through our own link server, run on Cloudflare, before reaching the App Store. When someone opens one, the server counts the visit: which link, the country, the kind of device and the app whose browser opened it. It does not store the IP address or anything that identifies the person, and sets nothing in their browser.</p>
 
   <h3>1.3 Purchase information</h3>
   <p>Subscriptions are sold and billed through the Apple App Store or Google Play. Purchase and entitlement status (for example, whether you have an active subscription) is managed for us by RevenueCat, against a random identifier the App creates when it is installed — not your name or email address. RevenueCat also receives your device's IP address and basic device information, such as model and operating system, as part of each request. We do not receive or store your full payment card number — that is handled entirely by Apple or Google.</p>
+
+  <h3>1.4 Device permissions</h3>
+  <ul>
+    <li><strong>Notifications</strong> — asked for only when you start a cooking timer or turn on a reminder, so a timer can ring and a weekly or renewal reminder can arrive. They are scheduled on your device; there are no push notifications, and nothing about them is sent to us.</li>
+    <li><strong>Photos (add only)</strong> — asked for only when you save a recipe card as a picture. The App can add that picture to your library but cannot see your existing photos.</li>
+  </ul>
+  <p>You can change either permission at any time in your device's settings, and the App works without them.</p>
 
   <h2>2. Sensitive Information: Dietary Restrictions and Allergies</h2>
   <p>We collect dietary restrictions and allergy information solely to personalize the meal plans and recipes we show you. This information:</p>
@@ -54,6 +63,7 @@
     <li>To provide, operate, and personalize the App (for example, generating meal plans based on your preferences);</li>
     <li>To process and manage subscriptions;</li>
     <li>To maintain and improve the App, including diagnosing crashes and errors;</li>
+    <li>To understand, from anonymous totals only, how many people finish setting up the App, subscribe and keep using it;</li>
     <li>To communicate with you, including responding to support requests;</li>
     <li>To detect, prevent, and address fraud, abuse, or security issues; and</li>
     <li>To comply with legal obligations.</li>
@@ -66,13 +76,13 @@
     <tr><td>Sentry (Functional Software, Inc.)</td><td>Crash and error diagnostics (processes IP addresses as part of receiving reports)</td></tr>
     <tr><td>RevenueCat, Inc.</td><td>Subscription and purchase management (random install identifier, IP address, device information)</td></tr>
     <tr><td>Apple Inc. / Google LLC</td><td>Payment processing for App Store / Google Play purchases</td></tr>
-    <tr><td>Cloudflare, Inc.</td><td>Serving recipe photography (processes IP addresses as part of delivering images)</td></tr>
+    <tr><td>Cloudflare, Inc.</td><td>Serving recipe photography, and running the server that receives the App's anonymous usage counts (processes IP addresses as part of delivering images and receiving counts; counts are stored without them)</td></tr>
   </table>
   <p>Sentry, RevenueCat and Cloudflare receive only what they need to provide their service to us, and are bound by their terms with us to use it only for that service and to protect it to at least the same standard as this Privacy Policy and as required by the App Store Review Guidelines. Purchases themselves are made with Apple or Google, whose own privacy policies apply.</p>
   <p>These providers may process data on servers located in the United States. We may also disclose information if required by law, to protect rights and safety, or in connection with a merger, acquisition, or sale of assets (in which case we will notify you).</p>
 
   <h2>5. Data Retention</h2>
-  <p>Prepped stores your answers, plan and favourites on your device only. They stay there until you delete them in the App or uninstall it. Crash reports and subscription records held by our providers are retained for as long as needed for the purposes in Section 3, and no longer.</p>
+  <p>Prepped stores your answers, plan and favourites on your device only. They stay there until you delete them in the App or uninstall it. Crash reports and subscription records held by our providers are retained for as long as needed for the purposes in Section 3, and no longer. Usage counts are kept only as running totals, which say nothing about any one person.</p>
 
   <h2>6. Data Security</h2>
   <p>We use reasonable administrative, technical, and physical safeguards designed to protect your information. No method of transmission or storage is completely secure, and we cannot guarantee absolute security.</p>
@@ -87,14 +97,14 @@
 
   <h3>United Kingdom and European Economic Area</h3>
   <p>If you use Prepped in the UK or the EEA, the UK GDPR or the EU GDPR applies to you and Prepped is the controller of your personal data.</p>
-  <p><strong>Our legal bases.</strong> We process your onboarding answers, dietary preferences and allergy information to perform our contract with you — without them the App cannot build a meal plan. We process crash diagnostics on the basis of our legitimate interest in keeping the App working; crash reports are not tied to your name, and you can object at any time by turning off <strong>Settings → Send crash reports</strong>, which stops them immediately. We process purchase and entitlement data to perform our contract and to meet legal obligations.</p>
+  <p><strong>Our legal bases.</strong> We process your onboarding answers, dietary preferences and allergy information to perform our contract with you — without them the App cannot build a meal plan. We process crash diagnostics on the basis of our legitimate interest in keeping the App working; crash reports are not tied to your name, and you can object at any time by turning off <strong>Settings → Send crash reports</strong>, which stops them immediately. We send anonymous usage counts, and count visits to our links, on the basis of our legitimate interest in understanding, in total, how the App is used and found, so that we can improve it; you can object at any time by turning off <strong>Settings → Share anonymous usage counts</strong>, which stops them from the next count. We process purchase and entitlement data to perform our contract and to meet legal obligations.</p>
   <p><strong>Special category data.</strong> Allergy information can reveal information about your health. We process it only to exclude meals from your plan, only on your explicit consent given when you enter it, and it never leaves your device.</p>
   <p><strong>Your rights.</strong> You have the right to access, rectify, erase, restrict and port your data, to object to processing, and to withdraw consent at any time without affecting processing already carried out. Email <a href="mailto:preppedcontactus@gmail.com">preppedcontactus@gmail.com</a> to exercise any of them.</p>
   <p><strong>International transfers.</strong> Our diagnostics and subscription providers process data in the United States under the appropriate safeguards offered by those providers, including Standard Contractual Clauses.</p>
   <p><strong>Complaints.</strong> You may lodge a complaint with your supervisory authority — in the UK, the Information Commissioner&rsquo;s Office (<a href="https://ico.org.uk">ico.org.uk</a>).</p>
 
   <h3>Exercising your rights</h3>
-  <p>To exercise any of these rights, email us at <a href="mailto:preppedcontactus@gmail.com">preppedcontactus@gmail.com</a>. You can also delete your data directly at any time: <strong>Settings &rarr; Delete my data</strong> wipes your answers, plan, favourites, reminders and the App's install identifier from the device (your subscription is unaffected — use Restore purchases afterwards). Uninstalling the App removes everything stored locally. We will respond within the time required by applicable law.</p>
+  <p>To exercise any of these rights, email us at <a href="mailto:preppedcontactus@gmail.com">preppedcontactus@gmail.com</a>. You can also delete your data directly at any time: <strong>Settings &rarr; Delete my data</strong> wipes your answers, plan, favourites, reminders, the App's install identifier and its record of which usage counts it has sent from the device (your subscription is unaffected — use Restore purchases afterwards). Uninstalling the App removes everything stored locally. We will respond within the time required by applicable law.</p>
 
   <h2>8. Children's Privacy</h2>
   <p>The App is not directed to children, and we do not knowingly collect personal information from them. Prepped has no accounts and never asks for an email address. If you are a minor, use Prepped with a parent or guardian. If you believe a child has provided us with personal information, contact us at <a href="mailto:preppedcontactus@gmail.com">preppedcontactus@gmail.com</a> and we will delete it.</p>
