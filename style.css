@@ -1,121 +1,210 @@
+/*
+ * Prepped's legal pages (contactusprep.github.io): Pep × Receipt, from the tokens in
+ * the app's theme.js.
+ *
+ * The policy is a receipt: white paper out of the till's ink slot, dashed rules
+ * between sections, a torn foot. White text only on ink; text on amber and blue is
+ * always ink. Light only, as the app is.
+ *
+ * Every file sits beside this one with no folders, because the site is published
+ * through GitHub's upload page. The fonts are served from here too: a privacy policy
+ * shouldn't send its readers' IP addresses to a font host.
+ */
+
+@font-face { font-family: Fredoka; src: url(fredoka.woff2) format("woff2"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: Nunito; src: url(nunito.woff2) format("woff2"); font-weight: 200 1000; font-display: swap; }
+@font-face { font-family: "Plex Mono"; src: url(plex-mono-600.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+
 :root {
-    --bg: #faf8f3;
-    --fg: #1f2a22;
-    --muted: #5b6a5f;
-    --accent: #2f6b4f;
-    --card: #ffffff;
-    --border: #e4ddcd;
+  --bg: #FDF9F2;
+  --bg-warm: #F4EEE3;
+  --paper: #FFFFFF;
+  --ink: #172433;
+  --ink-deep: #0F1926;
+  --ink-soft: #3F4955;
+  --muted: #5B6573;
+  --rule: #E1DACD;
+  --primary-deep: #2263B8;
+  --primary-tint: #DCE8F7;
+  --secondary: #BCD3F0;
+  --orange: #F5920B;
+  --amber: #FFB531;
+  --amber-tint: #FCE3AE;
+  --stroke: 2.5px;
+  --lip: 0 4px 0 var(--ink);
+  --display: Fredoka, "Arial Rounded MT Bold", system-ui, sans-serif;
+  --body: Nunito, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
-    :root {
-          --bg: #141815;
-          --fg: #edf2ee;
-          --muted: #9aa79f;
-          --accent: #6fcf9b;
-          --card: #1c211d;
-          --border: #2a312b;
-    }
-}
-* { box-sizing: border-box; }
-html, body { margin: 0; padding: 0; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 20px; }
 body {
-    background: var(--bg);
-    color: var(--fg);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    line-height: 1.6;
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 600 17px/1.65 var(--body);
+  overflow-wrap: break-word;
 }
-.wrap {
-    max-width: 760px;
-    margin: 0 auto;
-    padding: 48px 24px 96px;
+img { display: block; }
+a { color: var(--primary-deep); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { color: var(--ink); }
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; border-radius: 6px; }
+::selection { background: var(--amber); color: var(--ink); }
+strong { font-weight: 800; }
+
+h1, h2, h3 { font-family: var(--display); line-height: 1.15; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2.3rem, 1.7rem + 3vw, 3.5rem); font-weight: 700; letter-spacing: -0.015em; }
+h2 { font-size: 1.5rem; font-weight: 700; }
+h3 { font-size: 1.17rem; font-weight: 600; }
+
+/* ---------------------------------------------------------------- header */
+
+.top { border-bottom: var(--stroke) solid var(--ink); }
+.top-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap;
+  max-width: 1100px; margin: 0 auto; padding: 12px 20px 16px;
 }
-header.top {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 8px;
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font: 700 1.5rem/1 var(--display); }
+.nav { display: flex; gap: 10px; }
+.nav a {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px;
+  background: var(--secondary); color: var(--ink);
+  border: var(--stroke) solid var(--ink); border-radius: 999px; box-shadow: 0 3px 0 var(--ink);
+  font: 600 1rem/1 var(--display); text-decoration: none;
 }
-.mark {
-    width: 32px;
-    height: 32px;
-    border-radius: 9px;
-    background: var(--accent);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    color: #fff;
-    font-weight: 700;
-    font-size: 15px;
-    flex: none;
-}
-.brand-name {
-    font-weight: 700;
-    font-size: 18px;
-    letter-spacing: -0.01em;
-}
-nav.crumbs {
-    margin: 0 0 28px;
-    font-size: 14px;
-    color: var(--muted);
-}
-nav.crumbs a { color: var(--accent); text-decoration: none; }
-nav.crumbs a:hover { text-decoration: underline; }
-h1 {
-    font-size: 28px;
-    letter-spacing: -0.01em;
-    margin: 0 0 6px;
-}
+.nav a:active { transform: translateY(3px); box-shadow: none; }
+/* The page you are on is the button already pressed. */
+.nav [aria-current] { background: var(--ink); color: #fff; transform: translateY(3px); box-shadow: none; }
+
+/* ---------------------------------------------------------------- layout */
+
+.page { max-width: 1100px; margin: 0 auto; padding: 44px 20px 56px; }
+.head { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; margin-bottom: 32px; }
+
+/* The shelf-edge price label, holding the one figure this page has: its date. */
 .updated {
-    color: var(--muted);
-    font-size: 14px;
-    margin: 0 0 36px;
+  margin: 0; padding: 5px 12px;
+  background: var(--amber); border: var(--stroke) solid var(--ink); border-radius: 8px;
+  font: 600 0.92rem/1.4 var(--mono);
 }
-h2 {
-    font-size: 19px;
-    margin: 36px 0 10px;
-    padding-top: 4px;
+
+/* ---------------------------------------------------------------- contents */
+
+.toc { background: var(--primary-tint); border: var(--stroke) solid var(--ink); border-radius: 18px; margin-bottom: 30px; }
+.toc summary { padding: 13px 18px; font: 600 1.08rem/1.3 var(--display); cursor: pointer; }
+.toc ul { list-style: none; margin: 0; padding: 0 18px 14px; }
+.toc li { margin: 0; }
+.toc li a { display: block; padding: 7px 0; color: var(--ink); font-size: 0.97rem; line-height: 1.35; text-decoration: none; }
+.toc li a:hover { text-decoration: underline; }
+
+@media (min-width: 960px) {
+  .doc { display: grid; grid-template-columns: 272px minmax(0, 1fr); gap: 48px; align-items: start; }
+  .toc { position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow-y: auto; margin: 0; }
+  /* There is room beside the paper to leave the contents open. A browser without
+     ::details-content keeps the list that opens with a click. */
+  @supports selector(::details-content) {
+    .toc::details-content { content-visibility: visible; block-size: auto; }
+    .toc summary { list-style: none; pointer-events: none; padding-bottom: 6px; }
+    .toc summary::-webkit-details-marker { display: none; }
+  }
 }
-h3 {
-    font-size: 15.5px;
-    margin: 20px 0 6px;
+
+/* ---------------------------------------------------------------- receipt */
+
+.slot { height: 18px; margin: 0 -8px; border-radius: 9px; background: var(--ink); border-bottom: 5px solid var(--ink-deep); position: relative; z-index: 1; }
+/* The shadow runs down the two sides only. One round the whole sheet would draw a
+   straight line under the torn foot, and a filter over paper this long is slow to
+   scroll on a phone. */
+.paper {
+  position: relative; margin-top: -9px; padding: 40px 22px 30px;
+  background: var(--paper);
+  box-shadow: 9px 0 14px -9px rgba(23, 36, 51, 0.22), -9px 0 14px -9px rgba(23, 36, 51, 0.22);
 }
-p, li { font-size: 15.5px; }
-p { margin: 0 0 14px; }
-ul, ol { padding-left: 22px; margin: 0 0 14px; }
-li { margin-bottom: 6px; }
-a { color: var(--accent); }
+/* 14 × 9 teeth, as components/ui/Receipt.js draws them. */
+.paper::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 9px; margin-top: -0.5px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M0 0h14L7 9z' fill='%23fff'/%3E%3C/svg%3E") repeat-x;
+  filter: drop-shadow(0 4px 4px rgba(23, 36, 51, 0.14));
+}
+@media (min-width: 640px) { .paper { padding: 50px 52px 40px; } }
+
+.paper p { margin: 0 0 16px; }
+.paper ul { margin: 0 0 18px; padding-left: 22px; }
+.paper li { margin-bottom: 9px; }
+.paper li::marker { color: var(--orange); }
+.paper h2 { margin: 36px 0 14px; padding-top: 34px; border-top: 2px dashed var(--rule); }
+.paper h3 { margin: 26px 0 8px; }
+
+/* The one part nobody should scroll past. */
 .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 18px 20px;
-    margin: 18px 0;
+  margin: 34px 0 40px; padding: 22px 22px 8px;
+  background: var(--amber-tint); border: var(--stroke) solid var(--ink); border-radius: 22px; box-shadow: var(--lip);
 }
-.muted { color: var(--muted); }
-table { border-collapse: collapse; width: 100%; margin: 12px 0 18px; font-size: 14.5px; }
-th, td { text-align: left; padding: 8px 10px; border: 1px solid var(--border); vertical-align: top; }
-th { background: var(--card); }
-footer.pagefoot {
-    margin-top: 56px;
-    padding-top: 20px;
-    border-top: 1px solid var(--border);
-    color: var(--muted);
-    font-size: 13.5px;
+.card h3 { margin: 0 0 12px; font-size: 1.5rem; font-weight: 700; }
+/* The card already ends the section, so the next one needs no rule. */
+.card + h2 { padding-top: 0; border-top: 0; }
+
+table { width: 100%; margin: 6px 0 22px; border: var(--stroke) solid var(--ink); border-radius: 14px; border-spacing: 0; overflow: hidden; font-size: 0.97rem; line-height: 1.5; }
+th, td { padding: 11px 14px; text-align: left; vertical-align: top; }
+th { background: var(--secondary); font: 600 1.02rem/1.3 var(--display); }
+td { border-top: 2px dashed var(--rule); }
+tr:nth-child(2) td { border-top: var(--stroke) solid var(--ink); }
+td:first-child { width: 34%; font-weight: 800; }
+/* Two columns are too narrow to read on a phone, so each company sits above what it does. */
+@media (max-width: 559px) {
+  table, tbody, tr, td { display: block; }
+  tr:first-child { display: none; }
+  td:first-child { width: auto; padding-bottom: 0; }
+  tr:nth-child(2) td, td + td { border-top: 0; }
+  td + td { padding-top: 2px; }
 }
-.home-links {
-    display: grid;
-    gap: 14px;
-    margin-top: 28px;
+
+/* A phone gives the paper nearly the whole screen, and keeps the header on one row at 375. */
+@media (max-width: 639px) {
+  .top-row { padding: 10px 16px 14px; }
+  .brand { gap: 8px; font-size: 1.4rem; }
+  .nav { gap: 8px; }
+  .nav a { padding: 0 14px; }
+  .page { padding: 30px 16px 48px; }
+  .head { margin-bottom: 26px; }
+  .slot { margin: 0 -7px; }
+  .paper { padding: 34px 18px 26px; }
+  .card { padding: 20px 18px 6px; }
+  .toc li a { padding: 9px 0; }
 }
-.home-links a.tile {
-    display: block;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 18px 20px;
-    text-decoration: none;
-    color: var(--fg);
+
+/* ---------------------------------------------------------------- foot */
+
+.foot { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 12px 20px 56px; text-align: center; color: var(--muted); font-size: 0.97rem; }
+.foot p { margin: 0; }
+.foot nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; }
+/* 22.37% is the corner iOS gives its own icons, as components/Logo.js rounds it. */
+.sign-off { border-radius: 22.37%; }
+
+/* ---------------------------------------------------------------- legal home */
+
+.home { max-width: 600px; }
+.home .paper { padding-top: 44px; text-align: center; }
+.home .logo { margin: 0 auto 18px; }
+.home .lede { margin: 10px auto 28px; color: var(--ink-soft); font-size: 1.08rem; }
+.tile {
+  display: block; margin-bottom: 20px; padding: 18px 20px 20px; text-align: left;
+  color: var(--ink); text-decoration: none;
+  border: var(--stroke) solid var(--ink); border-radius: 22px; box-shadow: var(--lip);
+  background: var(--primary-tint);
 }
-.home-links a.tile:hover { border-color: var(--accent); }
-.home-links .tile .t { font-weight: 700; font-size: 16px; margin-bottom: 4px; }
-.home-links .tile .d { color: var(--muted); font-size: 14px; }
+.tile:hover { color: var(--ink); background: var(--secondary); }
+.tile:active { transform: translateY(4px); box-shadow: none; }
+.tile:focus-visible { border-radius: 22px; }
+.tile h2 { margin: 0 0 4px; padding: 0; border: 0; font-size: 1.4rem; }
+.paper .tile p { margin: 0; color: var(--ink-soft); line-height: 1.5; }
+.home .contact { margin: 28px 0 0; padding-top: 24px; border-top: 2px dashed var(--rule); }
+
+@media print {
+  .nav, .toc, .slot, .foot nav { display: none; }
+  .doc { display: block; }
+  .paper { padding: 0; box-shadow: none; }
+  .paper::after { display: none; }
+}
